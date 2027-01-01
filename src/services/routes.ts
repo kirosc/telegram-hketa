@@ -27,7 +27,8 @@ export async function getBusRoutes() {
 
   const ctbJob = axios.get<any>(`${BRAVO_BUS_ENDPOINT}/route/CTB`);
   const nwfbJob = axios.get<any>(`${BRAVO_BUS_ENDPOINT}/route/NWFB`);
-  const kmbJob = axios.get<any>(`${KMB_ENDPOINT}/route`);
+  // Without the trailing slash, KMB often answers 403
+  const kmbJob = axios.get<any>(`${KMB_ENDPOINT}/route/`);
   const nlbJob = axios.get<any>(`${NLB_ENDPOINT}/route.php?action=list`);
   const gmbJob = listGMBRoutes();
 

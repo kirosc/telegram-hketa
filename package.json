@@ -2,15 +2,16 @@
   "name": "tg-hketa",
   "version": "2.5.1",
   "engines": {
-    "node": "16.x"
+    "node": "26.x"
   },
+  "packageManager": "pnpm@11.24.0",
   "description": "A telegram bot to get the ETA of HK public transport.",
   "main": "dist/src/app.js",
   "scripts": {
     "start": "NODE_ENV=production node -r source-map-support/register --trace-warnings dist/src/app.js",
     "dev": "NODE_ENV=development ts-node-dev --respawn -r tsconfig-paths/register",
-    "dev:app": "npm run dev src/app.ts",
-    "build": "npm run update:route && rm -rf dist && tsc && cp -r data dist/",
+    "dev:app": "pnpm run dev src/app.ts",
+    "build": "pnpm run update:route && rm -rf dist && tsc && cp -r data dist/",
     "test": "jest",
     "test:watch": "jest --watch",
     "update:route": "ts-node src/services/routes.ts",
