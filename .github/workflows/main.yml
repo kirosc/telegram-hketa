@@ -1,21 +1,24 @@
 name: Fly Deploy
 
-# Manual until the bot has a working host again
+# Started by hand. The setup steps are in the README.
 on:
   workflow_dispatch:
-
-env:
-  FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
 
 permissions:
   contents: read
 
+concurrency: fly-deploy
+
 jobs:
   deploy:
-      name: Deploy app
-      runs-on: ubuntu-latest
-      steps:
-        - uses: actions/checkout@v7
-        - uses: superfly/flyctl-actions@1.1
-          with:
-            args: "deploy"
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # Pinned to version 1.5, because this job holds the deploy token
+      - uses: superfly/flyctl-actions/setup-flyctl@fc53c09e1bc3be6f54706524e3b82c4f462f77be
+
+      - run: npm run deploy:fly
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}

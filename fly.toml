@@ -1,36 +1,28 @@
-# fly.toml file generated for spring-silence-3982 on 2021-06-03T03:01:11+08:00
+# Sized for Fly's free plan: https://docs.fly.io/about/free-plan
+# Deploy with `pnpm deploy:fly`. Plain `fly deploy` creates two machines, and this
+# file has no setting for a maximum. The command goes back to one every time.
 
-app = "spring-silence-3982"
-
-kill_signal = "SIGINT"
-kill_timeout = 5
-
-[build]
-  builder = "heroku/buildpacks:20"
+app = 'spring-silence-3982'
+primary_region = 'iad' # The cheapest region
 
 [env]
-  PORT = "8080"
+  PORT = '8080'
 
-[experimental]
-  allowed_public_ports = []
-  auto_rollback = true
-
-[[services]]
-  http_checks = []
+[http_service]
   internal_port = 8080
-  protocol = "tcp"
-  script_checks = []
+  force_https = true
+  # Keep one machine on. Bus searches live in memory and are lost when it stops.
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 1
 
-  [[services.ports]]
-    handlers = ["http"]
-    port = 80
+[checks.port]
+  type = 'tcp'
+  port = 8080
+  interval = '30s'
+  timeout = '5s'
+  grace_period = '20s'
 
-  [[services.ports]]
-    handlers = ["tls", "http"]
-    port = 443
-
-  [[services.tcp_checks]]
-    grace_period = "1s"
-    interval = "15s"
-    restart_limit = 6
-    timeout = "2s"
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '256mb'
