@@ -5,7 +5,11 @@ import * as Sentry from '@sentry/node';
 import { Telegraf } from 'telegraf';
 
 if (env.ENV === 'production') {
-  Sentry.init({ dsn: `https://${env.SENTRY_TOKEN}@sentry.io/1873982` });
+  Sentry.init({
+    dsn: `https://${env.SENTRY_TOKEN}@sentry.io/1873982`,
+    // Sentry 11 sends request bodies by default, which hold users' messages
+    dataCollection: { httpBodies: [], userInfo: false },
+  });
 }
 
 export async function errorHandler(error: unknown, ctx: BotContext) {

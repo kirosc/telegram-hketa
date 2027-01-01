@@ -1,5 +1,6 @@
 import './config/alias';
 import '@root/cronjob';
+import * as Sentry from '@sentry/node';
 import express, { json } from 'express';
 import { Telegraf, session, Context, Scenes } from 'telegraf';
 import env from '@root/constant';
@@ -136,9 +137,16 @@ app.use(json());
 app.use('/message', async function (req, res) {
   await bot.handleUpdate(req.body, res);
 });
+// Express 5 handles a rejected route itself, so Sentry needs this to see it
+Sentry.setupExpressErrorHandler(app);
 
 // Finally, start our server
 const port = PORT ?? 3000;
-app.listen(port, function () {
+app.listen(port, function (error) {
+  // Express 5 reports a failed start here instead of throwing
+  if (error) {
+    throw error;
+  }
+
   console.log(`Telegram app listening on port ${port}!`);
 });
