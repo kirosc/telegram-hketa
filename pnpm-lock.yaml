@@ -54,14 +54,14 @@ importers:
         specifier: ^0.5.21
         version: 0.5.21
       telegraf:
-        specifier: ^4.7.0
-        version: 4.7.0(encoding@0.1.13)(supports-color@9.2.2)
+        specifier: ^4.16.3
+        version: 4.16.3(encoding@0.1.13)(supports-color@9.2.2)
       telegraf-inline-menu:
         specifier: ^6.3.0
-        version: 6.3.0(telegraf@4.7.0(encoding@0.1.13)(supports-color@9.2.2))
+        version: 6.3.0(telegraf@4.16.3(encoding@0.1.13)(supports-color@9.2.2))
       telegraf-stateless-question:
         specifier: ^2.0.1
-        version: 2.0.1(telegraf@4.7.0(encoding@0.1.13)(supports-color@9.2.2))
+        version: 2.0.1(telegraf@4.16.3(encoding@0.1.13)(supports-color@9.2.2))
       typescript:
         specifier: ^4.6.3
         version: 4.6.3
@@ -372,6 +372,9 @@ packages:
 
   '@sinonjs/fake-timers@8.1.0':
     resolution: {integrity: sha512-OAPJUAtgeINhh/TAlUID4QTs53Njm7xzddaVlEs/SXwgtiD1tW22zAB/W1wdqfrpmikgaWQ9Fw6Ws+hsiRm5Vg==}
+
+  '@telegraf/types@7.1.0':
+    resolution: {integrity: sha512-kGevOIbpMcIlCDeorKGpwZmdH7kHbqlk/Yj6dEpJMKEQw5lk0KVQY0OLXaCswy8GqlIVLd5625OB+rAntP9xVw==}
 
   '@tootallnate/once@1.1.2':
     resolution: {integrity: sha512-RbzJvlNzmRq5c3O09UipeuXno4tA1FE6ikOjxZK0tuxVv3412l64l5t1W5pj4+rJq9vpkm/kwiR07aZXnsKPxw==}
@@ -1472,6 +1475,10 @@ packages:
   moment@2.29.2:
     resolution: {integrity: sha512-UgzG4rvxYpN15jgCmVJwac49h9ly9NurikMWGPdVxm8GZD6XjkKPxDTjQQ43gtGgnV3X0cAyWDdP2Wexoquifg==}
 
+  mri@1.2.0:
+    resolution: {integrity: sha512-tzzskb3bG8LvYGFF/mDTpq3jpI6Q9wc3LEmBaghu+DdCssd1FakN7Bc0hVNmEyGq1bq3RgfkCb3cmQLpNPOroA==}
+    engines: {node: '>=4'}
+
   ms@2.0.0:
     resolution: {integrity: sha512-Tpp60P6IUJDTuOq/5Z8cdskzJujfwqfOTkrwIwj7IRISpnkJnT6SyJ4PCPnGMoFjC9ddhal5KVIYtAt97ix05A==}
 
@@ -1488,8 +1495,8 @@ packages:
     resolution: {integrity: sha512-+EUsqGPLsM+j/zdChZjsnX51g4XrHFOIXwfnCVPGlQk/k5giakcKsuxCObBRu6DSm9opw/O6slWbJdghQM4bBg==}
     engines: {node: '>= 0.6'}
 
-  node-fetch@2.6.7:
-    resolution: {integrity: sha512-ZjMPFEfVx5j+y2yF35Kzx5sF7kDzxuDj6ziH4FFbOp87zKDZNx8yExJIb05OGF4Nlt9IHFIMBkRl41VdvcNdbQ==}
+  node-fetch@2.7.0:
+    resolution: {integrity: sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A==}
     engines: {node: 4.x || >=6.0.0}
     peerDependencies:
       encoding: ^0.1.0
@@ -1872,8 +1879,8 @@ packages:
     peerDependencies:
       telegraf: ^4.0.0
 
-  telegraf@4.7.0:
-    resolution: {integrity: sha512-rspH4kiVHE1zpnyQvlGFj+Tzu7zN02gSOcdLUayvnkaTwww2E6xBkwne+DKkDPdaRhvQ61J+dcVhLQv9fL+FsQ==}
+  telegraf@4.16.3:
+    resolution: {integrity: sha512-yjEu2NwkHlXu0OARWoNhJlIjX09dRktiMQFsM678BAH/PEPVwctzL67+tvXqLCRQQvm3SDtki2saGO9hLlz68w==}
     engines: {node: ^12.20.0 || >=14.13.1}
     hasBin: true
 
@@ -2573,6 +2580,8 @@ snapshots:
   '@sinonjs/fake-timers@8.1.0':
     dependencies:
       '@sinonjs/commons': 1.8.3
+
+  '@telegraf/types@7.1.0': {}
 
   '@tootallnate/once@1.1.2': {}
 
@@ -3911,6 +3920,8 @@ snapshots:
 
   moment@2.29.2: {}
 
+  mri@1.2.0: {}
+
   ms@2.0.0: {}
 
   ms@2.1.2: {}
@@ -3921,7 +3932,7 @@ snapshots:
 
   negotiator@0.6.3: {}
 
-  node-fetch@2.6.7(encoding@0.1.13):
+  node-fetch@2.7.0(encoding@0.1.13):
     dependencies:
       whatwg-url: 5.0.0
     optionalDependencies:
@@ -4248,27 +4259,26 @@ snapshots:
 
   symbol-tree@3.2.4: {}
 
-  telegraf-inline-menu@6.3.0(telegraf@4.7.0(encoding@0.1.13)(supports-color@9.2.2)):
+  telegraf-inline-menu@6.3.0(telegraf@4.16.3(encoding@0.1.13)(supports-color@9.2.2)):
     dependencies:
-      telegraf: 4.7.0(encoding@0.1.13)(supports-color@9.2.2)
+      telegraf: 4.16.3(encoding@0.1.13)(supports-color@9.2.2)
       typegram: 3.8.0
 
-  telegraf-stateless-question@2.0.1(telegraf@4.7.0(encoding@0.1.13)(supports-color@9.2.2)):
+  telegraf-stateless-question@2.0.1(telegraf@4.16.3(encoding@0.1.13)(supports-color@9.2.2)):
     dependencies:
-      telegraf: 4.7.0(encoding@0.1.13)(supports-color@9.2.2)
+      telegraf: 4.16.3(encoding@0.1.13)(supports-color@9.2.2)
       telegram-format: 2.1.0
 
-  telegraf@4.7.0(encoding@0.1.13)(supports-color@9.2.2):
+  telegraf@4.16.3(encoding@0.1.13)(supports-color@9.2.2):
     dependencies:
+      '@telegraf/types': 7.1.0
       abort-controller: 3.0.0
       debug: 4.3.4(supports-color@9.2.2)
-      minimist: 1.2.6
-      module-alias: 2.2.2
-      node-fetch: 2.6.7(encoding@0.1.13)
+      mri: 1.2.0
+      node-fetch: 2.7.0(encoding@0.1.13)
       p-timeout: 4.1.0
       safe-compare: 1.1.4
       sandwich-stream: 2.0.2
-      typegram: 3.8.0
     transitivePeerDependencies:
       - encoding
       - supports-color
