@@ -8,7 +8,7 @@ import {
   BusStop,
 } from '@interfaces/bus';
 import { KMB_ENDPOINT } from '@root/constant';
-import cAxios from '@services/axios';
+import cAxios, { STATIC_CACHE } from '@services/axios';
 
 import { BOUND_MAPPING } from './common';
 
@@ -37,7 +37,9 @@ export interface KMBETA extends BusETA {
  * @param route Route, e.g. 11
  */
 export async function getKMBRouteList(route: string) {
-  const res = await cAxios.get<KMBResponse<KMBRoute>>(`${KMB_ENDPOINT}/route`);
+  const res = await cAxios.get<KMBResponse<KMBRoute>>(`${KMB_ENDPOINT}/route`, {
+    cache: STATIC_CACHE,
+  });
 
   return res.data.data.filter((r) => r.route === route);
 }
@@ -55,7 +57,8 @@ export async function getKMBRouteStop(
   service_type: string
 ) {
   const res = await cAxios.get<KMBResponse<KMBRouteStop>>(
-    `${KMB_ENDPOINT}/route-stop/${route}/${BOUND_MAPPING[bound]}/${service_type}`
+    `${KMB_ENDPOINT}/route-stop/${route}/${BOUND_MAPPING[bound]}/${service_type}`,
+    { cache: STATIC_CACHE }
   );
 
   return res.data.data.filter((r) => r.route === route);
@@ -65,7 +68,9 @@ export async function getKMBRouteStop(
  * Get all the stops
  */
 export async function getKMBStopList() {
-  const res = await cAxios.get<KMBResponse<BusStop>>(`${KMB_ENDPOINT}/stop`);
+  const res = await cAxios.get<KMBResponse<BusStop>>(`${KMB_ENDPOINT}/stop`, {
+    cache: STATIC_CACHE,
+  });
 
   return res.data.data;
 }
@@ -88,7 +93,7 @@ export async function getKMBRouteStopDetail(
   ]);
 
   return routeStops.map((routeStop) => {
-    return _.merge(routeStop, _.find(stopList, { stop: routeStop.stop }));
+    return _.merge({}, routeStop, _.find(stopList, { stop: routeStop.stop }));
   });
 }
 
@@ -108,9 +113,7 @@ export async function getKMBETA(
   const res = await cAxios.get<KMBResponse<KMBETA>>(
     `${KMB_ENDPOINT}/eta/${stopId}/${route}/${service_type}`,
     {
-      cache: {
-        ignoreCache: true,
-      },
+      cache: false,
     }
   );
 

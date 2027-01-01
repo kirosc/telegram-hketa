@@ -93,7 +93,7 @@ export async function getBravoBusRouteStopDetail(
   const stops = await Promise.all(nameJobs);
 
   return routeStops.map((routeStop) => {
-    return _.merge(routeStop, _.find(stops, { stop: routeStop.stop }));
+    return _.merge({}, routeStop, _.find(stops, { stop: routeStop.stop }));
   });
 }
 
