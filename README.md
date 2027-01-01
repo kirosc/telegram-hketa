@@ -72,6 +72,30 @@ updates until this is done.
 URL=<host> TOKEN=<bot token> pnpm set:webhook
 ```
 
+### Deploy to Fly.io
+
+`fly.toml` is sized for the [free plan](https://docs.fly.io/about/free-plan): one
+256 MB machine in `iad`, the cheapest region. Add a card to the account. Without
+one, Fly stops the machine after 5 minutes.
+
+First time only:
+
+```
+fly auth login
+fly apps create <name>
+fly secrets set TG_KEY=<bot token> SENTRY_TOKEN=<Sentry key>
+```
+
+Put the name in `fly.toml`. Then deploy and connect Telegram:
+
+```
+pnpm deploy:fly
+URL=<name>.fly.dev TOKEN=<bot token> pnpm set:webhook
+```
+
+To deploy from GitHub, save the output of `fly tokens create deploy` as the
+repository secret `FLY_API_TOKEN`, and run the "Fly Deploy" workflow.
+
 ## License
 
 [GPL-3.0 ©](./LICENSE)

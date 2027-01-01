@@ -16,6 +16,7 @@
     "test:watch": "vitest",
     "update:route": "tsx src/services/routes.ts",
     "set:webhook": "curl -F \"url=https://$URL/message\" -F \"secret_token=$(node -p 'require(\"crypto\").createHash(\"sha256\").update(process.env.TOKEN).digest(\"hex\")')\" https://api.telegram.org/bot$TOKEN/setWebhook",
+    "deploy:fly": "flyctl deploy --remote-only --ha=false && flyctl scale count 1 --yes",
     "prepare": "husky || true"
   },
   "keywords": [
