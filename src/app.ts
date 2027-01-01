@@ -23,7 +23,6 @@ import {
 import { Settings } from 'luxon';
 import { NLBRoute, NLBStop } from '@services/bus/nlb';
 import { BusStop } from '@interfaces/bus';
-import analytics from '@services/analytics';
 import { GMBRoute, GMBRouteStop } from '@services/bus/gmb';
 import { tramMenu } from '@scenes/tram';
 import { MTRBusStop, MTRBusSubRoute } from '@services/bus/mtr';
@@ -94,7 +93,6 @@ const menuMiddleware = new MenuMiddleware('/', mainMenu);
 bot.start((ctx) => menuMiddleware.replyToContext(ctx));
 
 bot.use(session());
-bot.use(analytics.captureStartEvent);
 bot.use(menuMiddleware);
 bot.use(routeQuestion.middleware());
 
