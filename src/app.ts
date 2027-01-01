@@ -3,7 +3,6 @@ import './config/alias';
 import '@root/cronjob';
 import express, { json } from 'express';
 import { Telegraf, session, Context, Scenes } from 'telegraf';
-import { SceneSession } from 'telegraf/typings/scenes';
 import env from '@root/constant';
 import { lrtMenu, mtrMenu } from '@scenes/index';
 import { errorHandler } from '@services/telegram';
@@ -27,7 +26,7 @@ import { GMBRoute, GMBRouteStop } from '@services/bus/gmb';
 import { tramMenu } from '@scenes/tram';
 import { MTRBusStop, MTRBusSubRoute } from '@services/bus/mtr';
 
-interface SessionData extends SceneSession {
+interface SessionData extends Scenes.SceneSession {
   bus: {
     route?: string;
     companies?: any[];
@@ -86,7 +85,7 @@ mainMenu.interact('巴士 & 小巴', 'bus-route', {
 });
 // Need to be reachable. it will be validate at each subpath
 mainMenu.submenu('上次查詢的巴士路線', 'bus-company', companyMenu, {
-  hide: (ctx) => !ctx.match || ctx.match['input'] === '/',
+  hide: (ctx) => !ctx.match?.input.startsWith('/bus-company/'),
 });
 
 const menuMiddleware = new MenuMiddleware('/', mainMenu);
