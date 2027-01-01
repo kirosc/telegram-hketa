@@ -3,7 +3,7 @@ import { DateTime } from 'luxon';
 
 import { BusResponse } from '@interfaces/bus';
 import { GMB_ENDPOINT, SEPARATOR } from '@root/constant';
-import cAxios from '@services/axios';
+import cAxios, { STATIC_CACHE } from '@services/axios';
 
 import { BusCompanyCode } from './common';
 
@@ -93,7 +93,7 @@ interface GMBETAStopSequenceData {
 export async function listGMBRoutes() {
   const res = await cAxios.get<GMBResponse<GMBRoutes>>(
     `${GMB_ENDPOINT}/route`,
-    { cache: { readHeaders: false } }
+    { cache: STATIC_CACHE }
   );
   return res.data.data.routes;
 }
@@ -101,7 +101,7 @@ export async function listGMBRoutes() {
 export async function retrieveGMBRoute(region: Region, route: string) {
   const res = await cAxios.get<GMBResponse<GMBRoute[]>>(
     `${GMB_ENDPOINT}/route/${region}/${route}`,
-    { cache: { readHeaders: false } }
+    { cache: STATIC_CACHE }
   );
   return res.data.data;
 }
@@ -112,7 +112,7 @@ export async function listGMBRouteStops(
 ) {
   const res = await cAxios.get<GMBResponse<{ route_stops: GMBRouteStop[] }>>(
     `${GMB_ENDPOINT}/route-stop/${routeId}/${routeSeq}`,
-    { cache: { readHeaders: false } }
+    { cache: STATIC_CACHE }
   );
   return res.data.data.route_stops;
 }
