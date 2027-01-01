@@ -1,4 +1,47 @@
-import { getMTRBusETAMessage, MTRBusETAResponse } from '@services/bus/mtr';
+import axios from 'axios';
+import {
+  getMTRBusETA,
+  getMTRBusETAMessage,
+  listMTRBusStops,
+  listMTRBusSubRoutes,
+  MTRBusETAResponse,
+} from '@services/bus/mtr';
+import * as io from '@services/io';
+
+vi.mock('@services/io', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  readJSON: vi.fn(),
+}));
+
+describe('test can list MTR bus routes', () => {
+  const route = (description_zh: string, stop: string) => [
+    {
+      route_number: 'K12',
+      lines: [{ id: 'K12-O', description_zh, stops: [{ ref_ID: stop }] }],
+    },
+  ];
+
+  test('Uses the refreshed file without a restart', () => {
+    vi.mocked(io.readJSON).mockReturnValue(route('old', 'K12-U010'));
+    expect(listMTRBusSubRoutes('K12')[0].description_zh).toBe('old');
+
+    vi.mocked(io.readJSON).mockReturnValue(route('new', 'K12-U099'));
+    expect(listMTRBusSubRoutes('K12')[0].description_zh).toBe('new');
+    expect(listMTRBusStops('K12', 'K12-O')).toEqual([{ ref_ID: 'K12-U099' }]);
+  });
+});
+
+describe('test can getMTRBusETA', () => {
+  test('Asks the government API, which needs no key', async () => {
+    const post = vi.spyOn(axios, 'post').mockResolvedValue({ data: 'reply' });
+
+    expect(await getMTRBusETA('K12')).toBe('reply');
+    expect(post).toHaveBeenCalledWith(
+      'https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule',
+      { language: 'zh', routeName: 'K12' }
+    );
+  });
+});
 
 describe('test can getMTRBusETAMessage', () => {
   const res: MTRBusETAResponse = {
@@ -2655,5 +2698,45 @@ describe('test can getMTRBusETAMessage', () => {
 4. 23 分鐘  預定班次
 5. 32 分鐘  預定班次
 6. 42 分鐘  預定班次`);
+  });
+});
+
+describe('test can show a route without buses', () => {
+  test('Shows the message from MTR', () => {
+    const res = {
+      busStop: [],
+      routeStatusRemarkTitle: '到站時間暫時未能提供',
+    } as Partial<MTRBusETAResponse> as MTRBusETAResponse;
+
+    expect(getMTRBusETAMessage('K14-U010', res)).toBe('到站時間暫時未能提供');
+  });
+});
+
+describe('test can show a suspended stop', () => {
+  const res = (busStopRemark: string | null) =>
+    ({
+      busStop: [
+        {
+          bus: [{ arrivalTimeText: '29 分鐘', isScheduled: '0' }],
+          busStopId: 'K52-nD260',
+          busStopRemark,
+          isSuspended: '1',
+        },
+      ],
+    }) as unknown as MTRBusETAResponse;
+
+  test('Shows the note from MTR above the times, as the stop may only have moved', () => {
+    expect(
+      getMTRBusETAMessage('K52-nD260', res('此站點暫停服務或臨時遷往其他位置'))
+    ).toBe(`⚠️ 此站點暫停服務或臨時遷往其他位置
+預計到站時間如下⌚
+————————————————————
+1. 29 分鐘`);
+  });
+
+  test('Has its own note when MTR sends none', () => {
+    expect(getMTRBusETAMessage('K52-nD260', res(null))).toMatch(
+      /^⚠️ 此站點暫停服務\n/
+    );
   });
 });
