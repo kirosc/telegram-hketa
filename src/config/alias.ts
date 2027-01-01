@@ -1,8 +1,8 @@
 import path from 'path';
-import moduleAlias from 'module-alias';
+import { addAlias } from 'module-alias';
 
-moduleAlias.addAlias('@root', path.resolve(__dirname, '..'));
-moduleAlias.addAlias('@src', path.resolve(__dirname, '../../src'));
-moduleAlias.addAlias('@scenes', path.resolve(__dirname, '../scenes'));
-moduleAlias.addAlias('@services', path.resolve(__dirname, '../services'));
-moduleAlias.addAlias('@interfaces', path.resolve(__dirname, '../interfaces'));
+addAlias('@root', path.resolve(__dirname, '..'));
+addAlias('@src', path.resolve(__dirname, '../../src'));
+addAlias('@scenes', path.resolve(__dirname, '../scenes'));
+addAlias('@services', path.resolve(__dirname, '../services'));
+addAlias('@interfaces', path.resolve(__dirname, '../interfaces'));

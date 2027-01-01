@@ -60,8 +60,7 @@ export interface BotContext extends Context, Scenes.SceneContext {
   session: SessionData;
 }
 
-// FIXME: upgrade @types/luxon to 2.0
-(Settings.defaultZone as any) = 'Asia/Hong_Kong';
+Settings.defaultZone = 'Asia/Hong_Kong';
 Settings.defaultLocale = 'en-GB';
 
 const { PORT, ENV, TG_TOKEN, TG_DEV_TOKEN } = env;

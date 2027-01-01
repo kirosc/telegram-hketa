@@ -66,5 +66,8 @@ export async function getBusRoutes() {
   console.log('Saved CTB, NWFB, KMB, NLB and GMB routes!');
 }
 
-getBusRoutes();
-getMTRBusRoutes();
+// Only for `pnpm update:route`, not when the bot imports this file
+if (require.main === module) {
+  getBusRoutes();
+  getMTRBusRoutes();
+}
