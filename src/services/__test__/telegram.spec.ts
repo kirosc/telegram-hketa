@@ -28,9 +28,10 @@ describe('test sentryOptions', () => {
     Sentry.captureException(new Error(`Invalid response from ${url}: cut off`));
     await Sentry.close();
 
-    expect(reports).toHaveLength(1);
-    expect(reports[0]).not.toContain(TOKEN);
-    expect(reports[0].match(/\/bot\[hidden\]\/sendMessage/g)).toHaveLength(2);
+    // With a release set, as on CI, Sentry also sends a session record
+    const sent = reports.join('\n');
+    expect(sent).not.toContain(TOKEN);
+    expect(sent.match(/\/bot\[hidden\]\/sendMessage/g)).toHaveLength(2);
   });
 });
 
