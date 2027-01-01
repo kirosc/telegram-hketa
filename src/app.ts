@@ -5,7 +5,7 @@ import express, { json } from 'express';
 import { Telegraf, session, Context, Scenes } from 'telegraf';
 import env from '@root/constant';
 import { lrtMenu, mtrMenu } from '@scenes/index';
-import { errorHandler } from '@services/telegram';
+import { createWebhook, errorHandler } from '@services/telegram';
 import {
   deleteMenuFromContext,
   MenuMiddleware,
@@ -65,9 +65,8 @@ Settings.defaultLocale = 'en-GB';
 
 const { PORT, ENV, TG_TOKEN, TG_DEV_TOKEN } = env;
 
-const bot = new Telegraf<BotContext>(
-  ENV === 'production' ? TG_TOKEN! : TG_DEV_TOKEN!
-);
+const token = ENV === 'production' ? TG_TOKEN! : TG_DEV_TOKEN!;
+const bot = new Telegraf<BotContext>(token);
 
 const mainMenu = new MenuTemplate<BotContext>((ctx) => '選擇查詢的交通工具🚆');
 
@@ -131,11 +130,7 @@ bot.telegram.setMyCommands([
 const app = express();
 app.use(json());
 
-// app.use(bot.webhookCallback('/message'));
-
-app.use('/message', async function (req, res) {
-  await bot.handleUpdate(req.body, res);
-});
+app.use(createWebhook(bot, token));
 // Express 5 handles a rejected route itself, so Sentry needs this to see it
 Sentry.setupExpressErrorHandler(app);
 

@@ -15,7 +15,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "update:route": "tsx src/services/routes.ts",
-    "set:webhook": "curl -F \"url=https://$URL/message\" https://api.telegram.org/bot$TOKEN/setWebhook",
+    "set:webhook": "curl -F \"url=https://$URL/message\" -F \"secret_token=$(node -p 'require(\"crypto\").createHash(\"sha256\").update(process.env.TOKEN).digest(\"hex\")')\" https://api.telegram.org/bot$TOKEN/setWebhook",
     "prepare": "husky || true"
   },
   "keywords": [
