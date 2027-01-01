@@ -1,2 +1,6 @@
 allowBuilds:
   esbuild: false
+
+overrides:
+  # Two advisories are fixed only in glob 15. Remove once Sentry asks for it.
+  '@sentry/bundler-plugins>glob': ^15.0.14
