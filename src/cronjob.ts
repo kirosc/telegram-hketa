@@ -1,5 +1,6 @@
 import { CronJob } from 'cron';
 import { DateTime } from 'luxon';
+import { getRoutes as getMTRBusRoutes } from '@services/bus/mtr';
 import { getBusRoutes } from '@services/routes';
 import env from '@root/constant';
 
@@ -9,24 +10,23 @@ const every12Hours = '0 0 */12 * * *';
 
 CronJob.from({
   cronTime: every12Hours,
-  onTick: updateBusRoutes,
+  onTick: updateRoutes,
   start: isProduction,
   timeZone: 'Asia/Hong_Kong',
   runOnInit: isProduction,
 });
 
-async function updateBusRoutes() {
-  console.info(
-    `Start updating bus routes data at ${DateTime.now().toString()}`
-  );
+export async function updateRoutes() {
+  console.info(`Start updating routes data at ${DateTime.now().toString()}`);
 
-  try {
-    await getBusRoutes();
-  } catch (error) {
-    console.error('Error on updating bus routes', error);
+  // In this order, because getBusRoutes reads the MTR bus file
+  for (const update of [getMTRBusRoutes, getBusRoutes]) {
+    try {
+      await update();
+    } catch (error) {
+      console.error('Error on updating routes', error);
+    }
   }
 
-  console.info(
-    `Successfully updated bus routes data at ${DateTime.now().toString()}`
-  );
+  console.info(`Finished updating routes data at ${DateTime.now().toString()}`);
 }

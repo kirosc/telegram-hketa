@@ -1,6 +1,4 @@
 import axios from 'axios';
-import { createHash } from 'crypto';
-import { DateTime } from 'luxon';
 import { MTR_BUS_ENDPOINT, MTR_DATA_ENDPOINT, SEPARATOR } from '@root/constant';
 import { readJSON } from '@services/io';
 import fs from 'fs';
@@ -69,15 +67,18 @@ export interface MTRBusETAResponse {
   }[];
 }
 
-const routes: MTRBusRoute[] = readJSON('routes-mtr');
+// Read on every call, because the cron job replaces the file
+const readMTRBusRoutes = (): MTRBusRoute[] => readJSON('routes-mtr');
 
 export function listMTRBusSubRoutes(route: string): MTRBusSubRoute[] {
-  return routes.filter((r) => r.route_number === route).flatMap((r) => r.lines);
+  return readMTRBusRoutes()
+    .filter((r) => r.route_number === route)
+    .flatMap((r) => r.lines);
 }
 
 export function listMTRBusStops(route: string, lineId: string): MTRBusStop[] {
   // TODO: refactor lines to a single object
-  const line = routes.find(
+  const line = readMTRBusRoutes().find(
     ({ route_number, lines }) =>
       route_number === route && lines[0].id === lineId
   )!.lines[0];
@@ -86,10 +87,8 @@ export function listMTRBusStops(route: string, lineId: string): MTRBusStop[] {
 
 export async function getMTRBusETA(route: string) {
   const res = await axios.post<MTRBusETAResponse>(
-    `${MTR_BUS_ENDPOINT}/getBusStopsDetail`,
+    `${MTR_BUS_ENDPOINT}/getSchedule`,
     {
-      key: getMTRBusKey(),
-      ver: 1,
       language: 'zh',
       routeName: route,
     }
@@ -105,7 +104,12 @@ export function getMTRBusETAMessage(stopId: string, res: MTRBusETAResponse) {
     return res.routeStatusRemarkTitle ?? '尾班車已過或未有到站時間提供';
   }
 
-  const message = `預計到站時間如下⌚\n${SEPARATOR}\n`;
+  // MTR still sends times for these stops, as some have only moved
+  const suspended =
+    stop.isSuspended === '1'
+      ? `⚠️ ${stop.busStopRemark || '此站點暫停服務'}\n`
+      : '';
+  const message = `${suspended}預計到站時間如下⌚\n${SEPARATOR}\n`;
   const etasMessage = stop.bus.map(
     ({ arrivalTimeText, departureTimeText, isDelayed, isScheduled }, idx) => {
       const formattedTime = arrivalTimeText || departureTimeText;
@@ -116,14 +120,6 @@ export function getMTRBusETAMessage(stopId: string, res: MTRBusETAResponse) {
   );
 
   return `${message}${etasMessage.join('\n')}`;
-}
-
-/**
- * Generate a key for MTR Bus query
- */
-function getMTRBusKey() {
-  const str = 'mtrMobile_' + DateTime.now().toFormat('yyyyLLddHHmm');
-  return createHash('md5').update(str).digest('hex');
 }
 
 export async function getRoutes() {

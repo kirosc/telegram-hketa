@@ -68,6 +68,6 @@ export async function getBusRoutes() {
 
 // Only for `pnpm update:route`, not when the bot imports this file
 if (require.main === module) {
-  getBusRoutes();
-  getMTRBusRoutes();
+  // In this order, because getBusRoutes reads the MTR bus file
+  getMTRBusRoutes().then(getBusRoutes);
 }
