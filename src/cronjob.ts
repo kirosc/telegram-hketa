@@ -1,4 +1,4 @@
-import cronjob from 'cron';
+import { CronJob } from 'cron';
 import { DateTime } from 'luxon';
 import { getBusRoutes } from '@services/routes';
 import env from '@root/constant';
@@ -7,15 +7,13 @@ const isProduction = env.ENV === 'production';
 
 const every12Hours = '0 0 */12 * * *';
 
-const updateJob = new cronjob.CronJob(
-  every12Hours,
-  updateBusRoutes,
-  null,
-  isProduction,
-  'Asia/Hong_Kong',
-  null,
-  isProduction
-);
+CronJob.from({
+  cronTime: every12Hours,
+  onTick: updateBusRoutes,
+  start: isProduction,
+  timeZone: 'Asia/Hong_Kong',
+  runOnInit: isProduction,
+});
 
 async function updateBusRoutes() {
   console.info(
