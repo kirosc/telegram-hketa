@@ -8,14 +8,7 @@ import { getTimeDiffinMins } from '@services/common';
 import { readJSON } from '@services/io';
 
 export type BusCompanyCode =
-  | 'CTB'
-  | 'NWFB'
-  | 'KMB'
-  | 'NLB'
-  | 'MTR'
-  | 'GMB_HKI'
-  | 'GMB_KLN'
-  | 'GMB_NT';
+  'CTB' | 'NWFB' | 'KMB' | 'NLB' | 'MTR' | 'GMB_HKI' | 'GMB_KLN' | 'GMB_NT';
 type Route = Record<string, string[]>;
 
 export const BOUND_MAPPING = {
