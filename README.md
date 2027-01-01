@@ -65,6 +65,13 @@ Run production
 pnpm build && pnpm start
 ```
 
+Connect Telegram to the bot, again after every token change. The bot ignores
+updates until this is done.
+
+```
+URL=<host> TOKEN=<bot token> pnpm set:webhook
+```
+
 ## License
 
 [GPL-3.0 ©](./LICENSE)
