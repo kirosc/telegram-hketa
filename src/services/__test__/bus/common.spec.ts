@@ -2,19 +2,18 @@ import { getETAMessage } from '@services/bus/common';
 import { KMBETA } from '@services/bus/kmb';
 import * as io from '@services/io';
 import * as commonServices from '@services/common';
-import { mocked } from 'ts-jest/utils';
 
-jest.mock('@services/io', () => ({
-  ...(jest.requireActual('@services/io') as object),
-  readJSON: jest.fn(),
+vi.mock('@services/io', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  readJSON: vi.fn(),
 }));
 
-jest.mock('@services/common', () => ({
-  ...(jest.requireActual('@services/common') as object),
-  getTimeDiffinMins: jest.fn(),
+vi.mock('@services/common', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  getTimeDiffinMins: vi.fn(),
 }));
 
-const mockIO = mocked(io, false);
+const mockIO = vi.mocked(io);
 
 describe('test can getRouteCompany', () => {
   const routes = {
@@ -33,7 +32,7 @@ describe('test can getRouteCompany', () => {
 });
 
 describe('test can getETAMessage', () => {
-  const mockCommonServices = mocked(commonServices, false);
+  const mockCommonServices = vi.mocked(commonServices);
 
   const etas: KMBETA[] = [
     {

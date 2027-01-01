@@ -1,14 +1,13 @@
 import { getNLBETAMessage } from '@services/bus/nlb';
 import * as commonServices from '@services/common';
-import { mocked } from 'ts-jest/utils';
 
-jest.mock('@services/common', () => ({
-  ...(jest.requireActual('@services/common') as object),
-  getTimeDiffinMins: jest.fn(),
+vi.mock('@services/common', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  getTimeDiffinMins: vi.fn(),
 }));
 
 describe('test can getNLBETAMessage', () => {
-  const mockCommonServices = mocked(commonServices, false);
+  const mockCommonServices = vi.mocked(commonServices);
 
   const etas = [
     {
